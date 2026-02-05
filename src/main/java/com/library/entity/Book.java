@@ -1,24 +1,48 @@
 package com.library.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-
-@Data
 @Entity
-@Builder
-@AllArgsConstructor
-@NoArgsConstructor
 public class Book {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Id
-    public Long id;
-    public String name;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
+
+    @ManyToOne
     public Author author;
 
+    public Book() { }
+
+    public Book(Long id, String name, Author author) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+    }
+
+    // Getter / Setter
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Author getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(Author author) {
+        this.author = author;
+    }
 }

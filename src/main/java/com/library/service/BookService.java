@@ -27,13 +27,10 @@ public class BookService {
         Book existing = bookRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Book id not found"));
 
-        Book updated = Book.builder()
-                .id(existing.getId())
-                .name(book.getName())
-                .author(book.getAuthor())
-                .build();
+        existing.setName(book.getName());
+        existing.setAuthor(book.getAuthor());
 
-        return bookRepository.save(updated);
+        return bookRepository.save(existing);
     }
 
     public Book deleteBook(Long id) {

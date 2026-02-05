@@ -1,6 +1,7 @@
 package com.library.service;
 
 import com.library.entity.Author;
+import com.library.entity.Book;
 import com.library.repository.AuthorRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
@@ -25,19 +26,15 @@ public class AuthorService {
         return authorRepository.save(author);
     }
 
-
     public Author updateAuthor(Long id, Author author) {
         Author existing = authorRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Author id not found"));
 
-        Author updated = Author.builder()
-                .id(existing.getId())
-                .name(author.getName())
-                .books(author.getBooks())
-                .build();
-
-        return authorRepository.save(updated);
+        existing.setName(author.getName());
+        existing.setBooks(author.getBooks());
+        return authorRepository.save(existing);
     }
+
 
     public Author deleteAuthor(Long id) {
         Author ifExisting = authorRepository.findById(id)
